@@ -1,0 +1,59 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m driftguard_mlops.prepare
+    deps:
+    - path: data/ai4i2020.csv
+      hash: md5
+      md5: f0adaa9c5e25366c6df1cc2684479871
+      size: 522048
+    - path: src/driftguard_mlops/prepare.py
+      hash: md5
+      md5: 2d4d29982af7ba7e2c939b86c1873fca
+      size: 2035
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 79f8452c3626169657486b5843c0e355
+      size: 45827
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 80174fa6a7bc91b0693882c3e3a659c6
+      size: 213455
+    - path: data/processed/validation.csv
+      hash: md5
+      md5: 652ba0ef8592890305249485b9b71a0a
+      size: 45821
+  baseline:
+    cmd: uv run python -m driftguard_mlops.baseline
+    deps:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 80174fa6a7bc91b0693882c3e3a659c6
+      size: 213455
+    - path: data/processed/validation.csv
+      hash: md5
+      md5: 652ba0ef8592890305249485b9b71a0a
+      size: 45821
+    - path: src/driftguard_mlops/baseline.py
+      hash: md5
+      md5: 15f8420b9c57b91042439977147f8af3
+      size: 2636
+    params:
+      params.yaml:
+        baseline.class_weight: balanced
+        baseline.max_iter: 1000
+        baseline.random_state: 42
+    outs:
+    - path: models/baseline_model.joblib
+      hash: md5
+      md5: 26abe9c755022a56976693cf67c35f68
+      size: 944
+    - path: models/preprocessor.joblib
+      hash: md5
+      md5: cc3ef59bba889efc2600c676f0e3861e
+      size: 2630
+    - path: reports/baseline_metrics.json
+      hash: md5
+      md5: 19457783b74e4d016cd14ec597b7c256
+      size: 1067

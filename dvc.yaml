@@ -1,0 +1,26 @@
+stages:
+  prepare:
+    cmd: python -m driftguard_mlops.prepare
+    deps:
+    - data/ai4i2020.csv
+    - src/driftguard_mlops/prepare.py
+    outs:
+    - data/processed/test.csv
+    - data/processed/train.csv
+    - data/processed/validation.csv
+  baseline:
+    cmd: uv run python -m driftguard_mlops.baseline
+    deps:
+    - data/processed/train.csv
+    - data/processed/validation.csv
+    - src/driftguard_mlops/baseline.py
+    params:
+    - baseline.class_weight
+    - baseline.max_iter
+    - baseline.random_state
+    outs:
+    - models/baseline_model.joblib
+    - models/preprocessor.joblib
+    metrics:
+    - reports/baseline_metrics.json:
+        cache: false

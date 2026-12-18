@@ -1,0 +1,5 @@
+baseline:
+  model: LogisticRegression
+  random_state: 42
+  max_iter: 1000
+  class_weight: balanced
