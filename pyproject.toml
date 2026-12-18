@@ -1,0 +1,40 @@
+[project]
+name = "driftguard-mlops"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Ashik Jishy", email = "ashikjishy001@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.3",
+    "imbalanced-learn>=0.14.2",
+    "matplotlib>=3.11.2",
+    "mlflow>=3.18.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "prometheus-client>=0.27.0",
+    "pydantic>=2.14.4",
+    "scikit-learn>=1.10.0",
+    "seaborn>=0.13.2",
+    "torch>=2.14.1",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+driftguard-mlops = "driftguard_mlops:main"
+
+[build-system]
+requires = ["uv_build>=0.11.26,<0.12.0"]
+build-backend = "uv_build"
+
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch" }
+torchvision = { index = "pytorch" }
