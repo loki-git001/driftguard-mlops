@@ -3,3 +3,21 @@ baseline:
   random_state: 42
   max_iter: 1000
   class_weight: balanced
+
+pytorch:
+  dataset_version: v1
+  random_state: 42
+  learning_rate: 0.001
+  batch_size: 256
+  epochs: 60
+  hidden_dims:
+    - 64
+    - 32
+  dropout: 0.2
+  optimizer: AdamW
+  loss_function: BCEWithLogitsLoss
+
+  split:
+    train: 0.70
+    validation: 0.15
+    test: 0.15
