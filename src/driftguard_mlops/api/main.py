@@ -130,6 +130,7 @@ app = FastAPI(
     title="DriftGuard Machine Failure API",
     description="ML-powered predictive maintenance API",
     version="1.0.0",
+    lifespan=lifespan
 )
 
 
