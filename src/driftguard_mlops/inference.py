@@ -3,7 +3,6 @@ import pandas as pd
 import torch
 import mlflow
 
-from driftguard_mlops.neural_network import FailureClassifier
 
 
 class FailurePredictor(mlflow.pyfunc.PythonModel):
