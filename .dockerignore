@@ -1,0 +1,16 @@
+.git
+.dvc
+.venv
+__pycache__
+.ipynb_checkpoints
+
+.env
+
+notebooks/
+reports/
+
+data/
+models/
+
+*.pyc
+*.pyo

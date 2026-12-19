@@ -1,0 +1,21 @@
+services:
+  driftguard-api:
+    build: .
+    container_name: driftguard-api
+    ports:
+      - "8000:8000"
+    environment:
+      MLFLOW_TRACKING_URI: ${MLFLOW_TRACKING_URI}
+      MODEL_NAME: driftguard-machine-failure
+      MODEL_ALIAS: champion
+      MODEL_REFRESH_SECONDS: 60
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped

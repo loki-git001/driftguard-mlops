@@ -1102,9 +1102,6 @@ source = { editable = "." }
 dependencies = [
     { name = "fastapi" },
     { name = "imbalanced-learn" },
-    { name = "ipykernel" },
-    { name = "jupyter" },
-    { name = "matplotlib" },
     { name = "mlflow" },
     { name = "numpy" },
     { name = "pandas" },
@@ -1112,7 +1109,6 @@ dependencies = [
     { name = "pydantic" },
     { name = "python-dotenv" },
     { name = "scikit-learn" },
-    { name = "seaborn" },
     { name = "torch" },
     { name = "uvicorn" },
 ]
@@ -1120,16 +1116,17 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "dvc" },
+    { name = "ipykernel" },
+    { name = "jupyter" },
+    { name = "matplotlib" },
     { name = "pyyaml" },
+    { name = "seaborn" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.168.3" },
     { name = "imbalanced-learn", specifier = ">=0.14.2" },
-    { name = "ipykernel", specifier = ">=7.4.0" },
-    { name = "jupyter", specifier = ">=1.1.1" },
-    { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "mlflow", specifier = ">=3.18.2" },
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "pandas", specifier = ">=3.1.2" },
@@ -1137,7 +1134,6 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.14.4" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
     { name = "scikit-learn", specifier = ">=1.10.0" },
-    { name = "seaborn", specifier = ">=0.13.2" },
     { name = "torch", specifier = ">=2.14.1", index = "https://download.pytorch.org/whl/cu130" },
     { name = "uvicorn", specifier = ">=0.58.0" },
 ]
@@ -1145,7 +1141,11 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "dvc", specifier = ">=3.67.1" },
+    { name = "ipykernel", specifier = ">=7.4.0" },
+    { name = "jupyter", specifier = ">=1.1.1" },
+    { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "pyyaml", specifier = ">=6.0.5" },
+    { name = "seaborn", specifier = ">=0.13.2" },
 ]
 
 [[package]]
