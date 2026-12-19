@@ -1,0 +1,26 @@
+pytorch:
+
+  dataset_version: v1
+
+  random_state: 43
+
+  learning_rate: 0.0005
+
+  batch_size: 128
+
+  epochs: 60
+
+  hidden_dims:
+    - 128
+    - 64
+
+  dropout: 0.3
+
+  optimizer: AdamW
+
+  loss_function: BCEWithLogitsLoss
+
+  split:
+    train: 0.70
+    validation: 0.15
+    test: 0.15

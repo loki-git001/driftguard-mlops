@@ -299,8 +299,11 @@ pos_weight = torch.tensor(
 # 10. Initialize model, loss and optimizer
 # --------------------------------------------------
 
-model = FailureClassifier(input_features=input_features).to(device)
-
+model = FailureClassifier(
+    input_features=input_features,
+    hidden_dims=HIDDEN_DIMS,
+    dropout=DROPOUT,
+).to(device)
 
 criterion = nn.BCEWithLogitsLoss(pos_weight=pos_weight)
 
@@ -379,8 +382,12 @@ def calculate_metrics(
 # 12. Start MLflow run
 # --------------------------------------------------
 
-with mlflow.start_run(run_name="pytorch-baseline-v1") as run:
-
+with mlflow.start_run(
+    run_name=os.getenv(
+        "MLFLOW_RUN_NAME",
+        f"pytorch-{DATASET_VERSION}",
+    )
+) as run:
     # ----------------------------------------------
     # Dataset and source tracking
     # ----------------------------------------------
@@ -394,6 +401,8 @@ with mlflow.start_run(run_name="pytorch-baseline-v1") as run:
             "model.framework": "PyTorch",
             "model.type": "FailureClassifier",
             "git.commit": GIT_COMMIT,
+            "model.config_version": os.getenv("MODEL_CONFIG_VERSION", "v1"),
+            "workflow.type": os.getenv("WORKFLOW_TYPE", "manual"),
         }
     )
 
@@ -889,12 +898,18 @@ with mlflow.start_run(run_name="pytorch-baseline-v1") as run:
             "joblib",
         ],
     )
+    model_version = str(model_info.registered_model_version)
 
     # ----------------------------------------------
     # Champion alias management
     # ----------------------------------------------
 
-    model_version = str(model_info.registered_model_version)
+    latest_version_path = REPORT_DIR / "latest_model_version.txt"
+
+    latest_version_path.write_text(
+        model_version,
+        encoding="utf-8",
+    )
 
     mlflow.set_tags(
         {
@@ -911,12 +926,12 @@ with mlflow.start_run(run_name="pytorch-baseline-v1") as run:
         print("\nChampion alias already exists.")
         print("New model registered as a candidate.")
         print(f"Candidate version: {model_version}")
-    except MlflowException:
-        client.set_registered_model_alias(
-            name=REGISTERED_MODEL_NAME, alias=MODEL_ALIAS, version=model_version
-        )
 
-        print("\nInitial champion alias created.")
+    except MlflowException:
+        print("\nNo existing champion alias found.")
+        print("Model registered as candidate.")
+        print(f"Candidate version: {model_version}")
+        print("Promotion requires explicit evaluation.")
 
     # ----------------------------------------------
     # Final results
