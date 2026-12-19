@@ -1,8 +1,8 @@
 import os
 import tempfile
+from types import SimpleNamespace
 
 import mlflow.pyfunc
-from types import SimpleNamespace
 
 os.environ["MLFLOW_TRACKING_URI"] = (
     f"sqlite:///{tempfile.gettempdir()}/driftguard_ci.db"

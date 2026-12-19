@@ -1,25 +1,16 @@
 import os
-import time
 import threading
+import time
+from contextlib import asynccontextmanager
 from typing import Literal
 
 import mlflow
 import pandas as pd
-
-from contextlib import asynccontextmanager
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
-
-from mlflow import MlflowClient
-
-from prometheus_client import (
-    Counter,
-    Histogram,
-    Gauge,
-    make_asgi_app
-)
-
 from dotenv import load_dotenv
+from fastapi import FastAPI, HTTPException
+from mlflow import MlflowClient
+from prometheus_client import Counter, Gauge, Histogram, make_asgi_app
+from pydantic import BaseModel, Field
 
 load_dotenv()
 
@@ -207,7 +198,7 @@ def predict_failure(sensor: MachineSensorInput):
             "model_version": model_version,
         }
 
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         raise HTTPException(status_code=500, detail=str(exc))
 
 
@@ -234,7 +225,7 @@ def get_model_info():
             "status": version_info.status,
         }
 
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         raise HTTPException(status_code=500, detail=str(exc))
 
 

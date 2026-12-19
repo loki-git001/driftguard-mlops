@@ -36,7 +36,6 @@ import os
 
 from dotenv import load_dotenv
 
-
 # --------------------------------------------------
 # 1. Paths and configuration
 # --------------------------------------------------
@@ -57,7 +56,7 @@ DATA_DIR = ROOT_DIR / "data" / "processed"
 MODEL_DIR = ROOT_DIR / "models"
 REPORT_DIR = ROOT_DIR / "reports"
 
-PARAMS_PATH = ROOT_DIR / "params.yaml"
+PARAMS_PATH = ROOT_DIR / os.getenv("PARAMS_FILE", "params.yaml")
 DVC_FILE = ROOT_DIR / "data" / "ai4i2020.csv.dvc"
 
 TARGET = "machine_failure"
@@ -887,8 +886,8 @@ with mlflow.start_run(run_name="pytorch-baseline-v1") as run:
             "numpy",
             "pandas",
             "scikit-learn",
-            "joblib"
-        ]
+            "joblib",
+        ],
     )
 
     # ----------------------------------------------
@@ -907,19 +906,16 @@ with mlflow.start_run(run_name="pytorch-baseline-v1") as run:
     )
 
     try:
-        client.get_model_version_by_alias(
-            REGISTERED_MODEL_NAME,
-            MODEL_ALIAS)
-        
+        client.get_model_version_by_alias(REGISTERED_MODEL_NAME, MODEL_ALIAS)
+
         print("\nChampion alias already exists.")
         print("New model registered as a candidate.")
         print(f"Candidate version: {model_version}")
     except MlflowException:
         client.set_registered_model_alias(
-            name=REGISTERED_MODEL_NAME,
-            alias=MODEL_ALIAS,
-            version=model_version)
-        
+            name=REGISTERED_MODEL_NAME, alias=MODEL_ALIAS, version=model_version
+        )
+
         print("\nInitial champion alias created.")
 
     # ----------------------------------------------
@@ -931,12 +927,7 @@ with mlflow.start_run(run_name="pytorch-baseline-v1") as run:
     print(f"Best validation PR-AUC: {best_val_ap:.4f}")
     print(f"Decision threshold: {best_threshold:.4f}")
     print("\nTest metrics:")
-    print(
-        json.dumps(
-            test_metrics,
-            indent=4
-        )
-    )
+    print(json.dumps(test_metrics, indent=4))
     print("\nMLflow Run ID:")
     print(run.info.run_id)
     print("\nRegistered model version:")
