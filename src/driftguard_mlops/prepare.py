@@ -1,12 +1,21 @@
 import os
+import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
 RANDOM_STATE = 42
 ROOT_DIR = Path(__file__).resolve().parents[2]
-DATA_DIR = ROOT_DIR / "data" / "ai4i2020.csv"
+DEFAULT_DATA_PATH = ROOT_DIR / "data" / "ai4i2020.csv"
+
+SOURCE_DATA_PATH = Path(
+    os.getenv(
+        "DRIFTGUARD_DATA_PATH",
+        str(DEFAULT_DATA_PATH),
+    )
+)
 OUTPUT_DIR = ROOT_DIR / "data" / "processed"
 
 COLS = [
@@ -20,7 +29,7 @@ COLS = [
 ]
 
 df = pd.read_csv(
-    DATA_DIR,
+    SOURCE_DATA_PATH,
     usecols=COLS,
 )
 
@@ -64,6 +73,45 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 train_df.to_csv(OUTPUT_DIR / "train.csv", index=False)
 val_df.to_csv(OUTPUT_DIR / "validation.csv", index=False)
 test_df.to_csv(OUTPUT_DIR / "test.csv", index=False)
+
+REPORT_DIR = ROOT_DIR / "reports"
+
+REPORT_DIR.mkdir(
+    parents=True,
+    exist_ok=True,
+)
+
+numeric_features = [
+    "air_temp",
+    "process_temp",
+    "rotational_speed",
+    "torque",
+    "tool_wear",
+]
+
+reference = {}
+
+for feature in numeric_features:
+
+    values = train_df[feature].to_numpy(dtype=float)
+    edges = np.unique(np.quantile(values, np.linspace(0, 1, 11)))
+
+    if len(edges) < 3:
+        continue
+
+    edges[0] = values.min() - 1_000_000
+    edges[-1] = values.max() + 1_000_000
+
+    counts, _ = np.histogram(
+        values,
+        bins=edges,
+    )
+    proportions = (counts + 1) / (counts.sum() + len(counts))
+
+    reference[feature] = {"edges": edges.tolist(), "proportions": proportions.tolist()}
+
+with open(REPORT_DIR / "reference_psi.json", "w") as file:
+    json.dump(reference, file, indent=4)
 
 
 print("Dataset splitting completed!")

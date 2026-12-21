@@ -225,3 +225,4 @@ __marimo__/
 models/
 mlflow.db
 mlartifacts/
+prometheus_data/

@@ -23,6 +23,8 @@ RUN uv sync --frozen --no-dev --no-cache --no-install-project
 COPY README.md ./
 COPY src ./src
 
+COPY reports ./reports
+
 # 4. Install driftguard-mlops package
 RUN uv sync --frozen --no-dev --no-cache
 
